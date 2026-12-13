@@ -1,0 +1,5 @@
+# Duckiebot LED colour: "red" | "green" | "blue" | "off"
+string color
+---
+bool success
+string message

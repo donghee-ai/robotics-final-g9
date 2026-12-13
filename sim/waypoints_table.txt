@@ -1,0 +1,12 @@
+waypoint table (deg):
+name        shoulder_pa shoulder_li  elbow_flex  wrist_flex  wrist_roll     gripper   IK err mm
+home                0.0       -97.4        91.7        57.3         0.0         0.0     0.00
+pre_grasp         -70.0        -3.3         5.1        87.9         0.0        80.2     0.10
+grasp             -70.0         5.1        23.8        61.5         0.0        80.2     0.08
+close             -70.0         5.1        23.8        61.5         0.0        -5.7     0.08
+lift              -70.0        -2.8        -4.0        95.0         0.0        -5.7     3.44
+transit            70.0        -3.0         1.2        91.6         0.0        -5.7     0.07
+pre_place          70.0        -0.1        17.0        73.4         0.0        -5.7     0.08
+release            70.0        -0.1        17.0        73.4         0.0        80.2     0.08
+retreat            70.0        -3.7        -6.6        95.0         0.0        80.2     9.65
+home_end            0.0       -97.4        91.7        57.3         0.0         0.0     0.00
