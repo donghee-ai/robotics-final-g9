@@ -30,6 +30,8 @@ parser.add_argument("--line-gap", default="", help="x0:x1 (world m): remove the 
                                                     "(R2 line-lost test)")
 parser.add_argument("--video-cam", default="over", help="over|cell|top|grasp|duckcam, comma list: cameras for --video-fps frames "
                                                        "(first -> video/, others -> video_<cam>/)")
+parser.add_argument("--light", action="store_true", help="R4 runs: no Duckiebot camera stream and no sensor cameras "
+                                                            "(the arm runs near real time on a laptop GPU)")
 parser.add_argument("--save-usd", default="", help="save the built stage to this .usd and continue")
 args, _ = parser.parse_known_args()
 
@@ -239,7 +241,8 @@ og.Controller.edit({"graph_path": "/World/ROS/clock", "evaluator_name": "executi
                         ("clock", "isaacsim.ros2.bridge.ROS2PublishClock")],
     keys.CONNECT: [("tick.outputs:tick", "clock.inputs:execIn"), ("simtime.outputs:simulationTime", "clock.inputs:timeStamp")],
 })
-og.Controller.edit({"graph_path": "/World/ROS/duckie_camera", "evaluator_name": "execution"}, {
+if not args.light:
+  og.Controller.edit({"graph_path": "/World/ROS/duckie_camera", "evaluator_name": "execution"}, {
     keys.CREATE_NODES: [("tick", "omni.graph.action.OnPlaybackTick"),
                         ("rp", "isaacsim.core.nodes.IsaacCreateRenderProduct"),
                         ("rgb", "isaacsim.ros2.bridge.ROS2CameraHelper"),
@@ -284,14 +287,16 @@ arm.initialize()
 home = np.array([SO101_HOME[n] for n in arm.dof_names])
 arm.set_joint_positions(home)
 arm.apply_action(ArticulationAction(joint_positions=home))
-duck_cam.initialize()
-over_cam.initialize()
+if not args.light:
+    duck_cam.initialize()
+    over_cam.initialize()
 if args.gui:  # GUI viewport looks through the overview camera instead of the far-away default perspective
     from omni.kit.viewport.utility import get_active_viewport
     get_active_viewport().camera_path = "/World/overview_cam"
-top_cam.initialize()
-cell_cam.initialize()
-grasp_cam.initialize()
+if not args.light:
+    top_cam.initialize()
+    cell_cam.initialize()
+    grasp_cam.initialize()
 import json
 LAYOUT.update(start=args.start, start_pose=[sx, sy, syaw], so101_home=SO101_HOME)
 with open(os.path.join(ROOT, "sim", "layout.json"), "w") as f:
@@ -304,7 +309,11 @@ from geometry_msgs.msg import PoseStamped, Twist
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64
-from final_interfaces.srv import SetLed
+try:
+    from final_interfaces.srv import SetLed
+except ImportError:  # Isaac Sim 5.x (Python 3.11) cannot load our Humble 3.10 build: LED service off (R4 runs need only the arm)
+    SetLed = None
+    print("WARNING: final_interfaces not importable: /duckie_led_control disabled", flush=True)
 from builtin_interfaces.msg import Time as TimeMsg
 
 
@@ -324,7 +333,11 @@ class DuckieDriver(Node):
         self.create_subscription(Twist, "/duckie/cmd_vel", self.on_twist, 10)
         self.create_subscription(Float64, "/duckie/wheel_left_cmd", lambda m: self.on_wheel(m, 0), 10)
         self.create_subscription(Float64, "/duckie/wheel_right_cmd", lambda m: self.on_wheel(m, 1), 10)
-        self.create_service(SetLed, "/duckie_led_control", self.on_led)
+        if SetLed is not None:
+            self.create_service(SetLed, "/duckie_led_control", self.on_led)
+        else:  # Isaac Sim 5.x: tools/led_relay.py (system Python 3.10) serves the service and forwards the colour here
+            from std_msgs.msg import String
+            self.create_subscription(String, "/duckie/led_color", self.on_led_color, 10)
         self.pub_ws = self.create_publisher(JointState, "/duckie/wheel_states", 10)
         self.pub_gt = self.create_publisher(PoseStamped, "/sim/ground_truth/duckie_pose", 10)
         self.pub_cube = self.create_publisher(PoseStamped, "/sim/ground_truth/cube_pose", 10)
@@ -341,6 +354,13 @@ class DuckieDriver(Node):
         else:
             self.wr = m.data
         self.last_cmd = world.current_time
+
+    def on_led_color(self, m):
+        c = m.data.strip().lower()
+        if c in LED_COLORS:
+            set_led(c)
+            self.led = c
+            self.get_logger().info(f"LED -> {c} (relay)")
 
     def on_led(self, req, res):
         c = req.color.strip().lower()

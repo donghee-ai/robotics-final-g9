@@ -4,7 +4,19 @@ Duckiebot이 카메라만으로 검은 라인을 따라 적재 구역까지 가�
 팀 G9 (김동희, 황정원) · 시연 영상(57.67 s, 구간별 배속 표시): [g9_demo_57s.mp4](https://github.com/donghee-ai/robotics-final-g9/releases/download/v1.0/g9_demo_57s.mp4)
 데이터셋·ACT 모델: [g9_act_dataset_model.zip](https://github.com/donghee-ai/robotics-final-g9/releases/download/v1.0/g9_act_dataset_model.zip) · 평가 rollout 18회: [g9_eval_rollouts.tar.gz](https://github.com/donghee-ai/robotics-final-g9/releases/download/v1.0/g9_eval_rollouts.tar.gz) (v1.0 릴리스)
 
-> 저장소 루트는 시뮬레이션 파트(R1·R2·R3·R4·R6), `real/`은 실물 SO-101 ACT 파트(R5)입니다. R4는 실물 leader 대신 가짜 leader UDP 신호로 시험했습니다(6절).
+> 저장소 루트는 시뮬레이션 파트(R1·R2·R3·R4·R6), `real/`은 실물 SO-101 ACT 파트(R5)입니다. R4는 가짜 leader 신호(T-01~04)와 실물 leader(T-05, 6절)로 시험했습니다.
+
+시연 영상 (`videos/`, 소리 없음, 배속은 화면에 표시)
+
+| 요구사항 | 영상 | 내용 |
+|---|---|---|
+| R2 | [R2_A-07_line_gap_FAILED_14s.mp4](videos/R2_A-07_line_gap_FAILED_14s.mp4) | 라인을 40 cm 지운 시행: 라인이 사라지면 전진 없이 탐색한 뒤 FAILED 정지 |
+| R3·R6 | [R6_mission_demo_35s.mp4](videos/R6_mission_demo_35s.mp4) | 통합 미션: 주행 → 도킹(LED green) → 경로점 적재 → LED blue, 사람 개입 없음 |
+| R6 | [R6_I-05_grasp_fail_STOP_37s.mp4](videos/R6_I-05_grasp_fail_STOP_37s.mp4) | 집기 실패 유도: 빈손 감지 → 재시도 → STOP(LED red) |
+| R4 | [R4_T-04_teleop_fake_leader_29s.mp4](videos/R4_T-04_teleop_fake_leader_29s.mp4) | 가짜 leader 신호 추종 (화면 녹화 부하로 실시간의 0.40배, 배속 표시) |
+| R4 | [R4_real_leader_teleop_43s.mp4](videos/R4_real_leader_teleop_43s.mp4) | 실물 leader로 Isaac Sim 팔 조작 (T-05, 휴대폰 촬영) |
+| R5 | [R5_trial15_b_regrasp_success_31s.mp4](videos/R5_trial15_b_regrasp_success_31s.mp4) | 본평가 15회차, 새 위치 b: 첫 파지를 놓친 뒤 다시 잡아 성공 (손목 카메라) |
+| R5 | [R5_trial18_a_grasp_fail_31s.mp4](videos/R5_trial18_a_grasp_fail_31s.mp4) | 본평가 18회차, 새 위치 a: 고정 집게가 큐브에 걸려 파지 실패 (손목 카메라) |
 
 ## 1. 시스템 구성
 
@@ -70,9 +82,14 @@ robotics_final/
 │   └── final_mission/      line_follower, so101_waypoints, so101_kinematics, mission_manager, trial_logger, r1_check,
 │                           launch/mission.launch.py
 ├── tools/            run_drive_trial.sh, run_arm_trial.sh, run_mission_trial.sh, start/stop_scene.sh, summarize.py,
-│                     make_demo_video.py · make_clip.py · make_teleop_clip.py · make_submit_cut.py (영상), gui_shots.py (GUI 창 캡처), probe_*.py (진단용)
-├── real/             실물 R5: record_final_g9.sh (녹화), train_act_colab.ipynb + config/ (학습 설정), eval_act_final_g9.sh (평가),
+│                     make_demo_video.py · make_clip.py · make_teleop_clip.py · make_submit_cut.py (영상), gui_shots.py (GUI 창 캡처), probe_*.py (진단용),
+│                     omen_r4.sh · leader_direct_udp.py · udp_tap.py · analyze_r4.py · led_relay.py (R4 실물 leader, 6절)
+├── real/             실물 R5: record_final_g9.sh (녹화), train_act_colab.ipynb + config/ (학습 설정), eval_act_final_g9.sh (평가), eval_act_final_g9_te.sh (TE 평가),
 │                     make_mat.py (큐브 위치 매트), analyze_chunk_boundary.py (행동 묶음 경계 분석), episode_positions.md, eval_record.md
+├── calibration_g9/   LeRobot 보정 파일 follower_g9.json, leader_g9.json (실물 팔 g9, 2026-12-04)
+├── tests/            test_leader_direct.sh, leader_calib_example.json (R4 실물 leader 송신기 시험)
+├── evidence/         R4_T-05/ 실물 leader 시험 기록 (leader·관절 CSV, 패킷 기록, 분석 결과)
+├── videos/           요구사항별 시연 영상 (맨 위 표)
 ├── results/          시행별 <id>.json (측정값), <id>_timeline.csv, 노드 로그
 └── captures/         시행별 카메라 캡처 (overview, top, cell, grasp, duckcam, debug)
 ```
@@ -147,6 +164,26 @@ ros2 run final_mission so101_teleop --ros-args -p signs:="[1.0, 1.0, 1.0, 1.0, 1
 # 실물 없이 시험: tools/run_teleop_test.sh T-01 → python3 tools/analyze_teleop.py T-01 (가짜 leader로 추종 오차·지연·끊김 처리)
 ```
 
+실물 leader를 Isaac Sim PC에 USB로 직접 꽂는 경우 (T-05, 안내서 FAQ Q8). LeRobot 없이 서보 버스를 직접 읽는 `tools/leader_direct_udp.py`가
+`calibration_g9/leader_g9.json`으로 LeRobot과 같은 단위의 패킷을 같은 UDP 포트로 보내므로 `so101_teleop`은 그대로 씁니다.
+T-05는 실습실 노트북(OMEN, RTX 5070 Laptop)의 Isaac Sim 5.1 컨테이너(`rospider-env:isaac`)에서 같은 장면과 같은 ROS 2 노드로 했습니다.
+
+```bash
+tools/omen_r4.sh up [--gui]            # 컨테이너 g9-r4 시작, ros2_ws 빌드, 장면(DOCK) 시작
+tools/omen_r4.sh teleop                # so101_waypoints + so101_teleop (mode → teleop)
+tools/omen_r4.sh measure 60 real       # leader 송신 + 패킷 기록 + 관절 기록 60 s → tools/analyze_r4.py 분석 (results/r4_real_*)
+tools/omen_r4.sh stop-teleop           # mode → waypoint
+tools/omen_r4.sh down
+# 하드웨어 없이 송신기만 시험: tests/test_leader_direct.sh (가짜 서보 버스 tools/fake_servo_bus.py)
+```
+
+Isaac Sim 5.x(Python 3.11)에서는 Humble(3.10)로 빌드한 `final_interfaces`를 불러올 수 없어, 장면이 `/duckie/led_color` 토픽을 받고
+`tools/led_relay.py`(시스템 Python)가 `/duckie_led_control` 서비스를 대신 엽니다. `mission_scene.py --light`는 Duckiebot·센서 카메라를 꺼서 노트북 GPU에서 팔만 빠르게 돌립니다.
+
+T-05 결과 (`evidence/R4_T-05/`, 60 s, 관절을 하나씩 크게 움직임): 부호·영점은 기본값(signs 모두 +1, offsets 0)으로 여섯 관절 모두 leader와 같은 방향으로 움직였습니다.
+leader 패킷 49.8 Hz, 손실 0, 0.3 s 끊김 0회. 지연은 leader → 명령 20 ms, 명령 → Isaac 관절각 590 ms(이 노트북에서 관절 상태가 7.9 Hz로 나옴).
+시간차 610 ms를 보정한 뒤 leader 값 → Isaac 관절각 RMS 0.76~5.04°(관절별 표는 `evidence/R4_T-05/r4_real_analysis.txt`).
+
 변환: 몸체 q = sign·θ_deg·π/180 + offset, gripper q = (−10° + 110°·G/100)·π/180 (LeRobot leader: 몸체 도, 0 = 가동 범위 중앙, gripper 0~100).
 URDF 한계로 자르고 관절당 2 rad/s로 제한, 0.3 s 동안 패킷이 없으면 명령 중단. **관절별 부호(`signs`)와 gripper 양 끝은 실물 leader를 움직여 Isaac 팔이 같은 방향으로 움직이는지 보고 정합니다.**
 모드: `/so101/mode`(latched). 경로점 노드는 waypoint일 때만 명령하고, teleop 중 `load_cmd`는 거부, 적재 도중 teleop으로 바뀌면 중단합니다.
@@ -180,6 +217,14 @@ python real/analyze_chunk_boundary.py
 | 유효 에피소드 | 4 | 3 | 4 | 3 | 3 | 3 | 0 (평가 전용) | 20 |
 
 본평가 결과: 학습 위치 8/12, 새 위치 2/6, 전체 10/18 (40 s 안에 상자에 놓고 그리퍼가 떨어지면 성공). 회차별 기록과 제외·무효 기준은 `real/eval_record.md`.
+
+개선 시도 (temporal ensembling, 매 tick 추론): 같은 100k·40 s 조건에서 `--policy.temporal_ensemble_coeff=0.01 --policy.n_action_steps=1`만 바꿔
+①~⑥ⓐⓑ에 1회씩 8회 실행 → 4/8 (학습 위치 4/6, 새 위치 0/2). 위치마다 1회라 본평가와 우열은 판단하지 않았습니다. 매 tick 추론에서도 루프 24.5~25.0 Hz.
+첫 닫힘 1 s 뒤 그리퍼 값은 성공 17.9~18.1, 실패 11.9~13.7로 본평가와 같이 갈렸습니다. 회차별 기록은 `real/eval_record.md`의 "개선 시도 1 재시험".
+
+```bash
+CK=100000 T=40 R=7 N=1 TAG=imp2 bash real/eval_act_final_g9_te.sh
+```
 데이터셋·모델 다운로드: 맨 위 v1.0 릴리스 링크. zip 안의 `checkpoints/100000/pretrained_model/`을 `--policy.path`로 씁니다.
 
 ## 8. 통합 미션 실행
@@ -218,12 +263,13 @@ mission_manager 상태 기계: WAIT_READY(카메라·팔 상태·LED 서비스 �
 | A-06 | 출발 A, `SCENE_ARGS="--line-gap=-0.30:-0.24"` (6 cm 끊김) | 끊긴 곳 너머 라인을 보고 계속 주행, 도킹 |
 | A-07 | 출발 A, `SCENE_ARGS="--line-gap=-0.40:0.00"` (40 cm 끊김) | 라인이 사라지면 전진 없이 탐색, FAILED 정지 |
 | T-01 | DOCK, `tools/run_teleop_test.sh` (가짜 leader) | 추종 오차·지연, 끊김 시 유지, 모드 전환, teleop 뒤 경로점 적재 |
+| T-05 | DOCK, `tools/omen_r4.sh measure` (실물 leader USB 직결) | 관절별 방향 일치, 추종 오차·지연, 패킷 손실 |
 
 ## 10. 팀원 및 역할
 
 | 팀원 | 담당 역할 (산출물) | 기여도 |
 |---|---|---|
-| 김동희 | 두 사람이 모든 작업을 함께 수행: Isaac Sim 장면·Duckiebot 모델(`sim/mission_scene.py`, `assets/`), 라인 추종(`line_follower.py`), 경로점·IK(`so101_waypoints.py`, `so101_kinematics.py`), 원격조작(`so101_teleop.py`, `tools/leader_udp_sender.py`), 통합 미션(`mission_manager.py`, `trial_logger.py`), 실물 시연 20개 녹화, ACT 학습·평가 18회, 보고서·발표자료 | 50 % |
+| 김동희 | 두 사람이 모든 작업을 함께 수행: Isaac Sim 장면·Duckiebot 모델(`sim/mission_scene.py`, `assets/`), 라인 추종(`line_follower.py`), 경로점·IK(`so101_waypoints.py`, `so101_kinematics.py`), 원격조작(`so101_teleop.py`, `tools/leader_udp_sender.py`, `tools/leader_direct_udp.py`, 실물 leader 시험 T-05), 통합 미션(`mission_manager.py`, `trial_logger.py`), 실물 시연 20개 녹화, ACT 학습·평가 18회, 보고서·발표자료 | 50 % |
 | 황정원 | 위와 같음 (공동 수행) | 50 % |
 
 합계 100 %. 두 팀원은 위 기여도에 동의합니다.
