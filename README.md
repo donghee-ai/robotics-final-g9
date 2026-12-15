@@ -1,7 +1,8 @@
 # Duckiebot × SO-101 물류 미션 (Isaac Sim 4.5 + ROS 2 Humble)
 
 Duckiebot이 카메라만으로 검은 라인을 따라 적재 구역까지 가서 빨간 정지선에 도킹하면, SO-101이 경로점으로 빨간 큐브를 집어 Duckiebot 적재함에 싣는 통합 미션입니다.
-팀 G9 (김동희, 황정원) · 시연 영상(57.67 s, 구간별 배속 표시): [g9_demo_57s.mp4](https://github.com/donghee-ai/robotics-final-g9/releases/download/v1.0/g9_demo_57s.mp4)
+팀 G9 (김동희, 황정원) · 발표자료: [G9_발표자료.pdf](docs/G9_발표자료.pdf) ([pptx](docs/G9_발표자료.pptx))
+제출용 시연 영상(57.67 s, 구간별 배속 표시): [g9_demo_57s_final.mp4](videos/g9_demo_57s_final.mp4). 원격조작 구간(19.10~26.70 s)은 실물 leader 시험(T-05) 영상에서 발췌했습니다. v1.0 릴리스의 [g9_demo_57s.mp4](https://github.com/donghee-ai/robotics-final-g9/releases/download/v1.0/g9_demo_57s.mp4)는 이 구간이 가짜 leader 시험(T-04)인 이전 편집본입니다.
 데이터셋·ACT 모델: [g9_act_dataset_model.zip](https://github.com/donghee-ai/robotics-final-g9/releases/download/v1.0/g9_act_dataset_model.zip) · 평가 rollout 18회: [g9_eval_rollouts.tar.gz](https://github.com/donghee-ai/robotics-final-g9/releases/download/v1.0/g9_eval_rollouts.tar.gz) (v1.0 릴리스)
 
 > 저장소 루트는 시뮬레이션 파트(R1·R2·R3·R4·R6), `real/`은 실물 SO-101 ACT 파트(R5)입니다. R4는 가짜 leader 신호(T-01~04)와 실물 leader(T-05, 6절)로 시험했습니다.
@@ -10,6 +11,7 @@ Duckiebot이 카메라만으로 검은 라인을 따라 적재 구역까지 가�
 
 | 요구사항 | 영상 | 내용 |
 |---|---|---|
+| 전체 | [g9_demo_57s_final.mp4](videos/g9_demo_57s_final.mp4) | 제출용 편집본: 통합 미션 → R4 실물 leader 원격조작 → R2 라인 끊김 → R3·R6 집기 실패 STOP → R5 실물 ACT(새 위치 b, 15회차) |
 | R2 | [R2_A-07_line_gap_FAILED_14s.mp4](videos/R2_A-07_line_gap_FAILED_14s.mp4) | 라인을 40 cm 지운 시행: 라인이 사라지면 전진 없이 탐색한 뒤 FAILED 정지 |
 | R3·R6 | [R6_mission_demo_35s.mp4](videos/R6_mission_demo_35s.mp4) | 통합 미션: 주행 → 도킹(LED green) → 경로점 적재 → LED blue, 사람 개입 없음 |
 | R6 | [R6_I-05_grasp_fail_STOP_37s.mp4](videos/R6_I-05_grasp_fail_STOP_37s.mp4) | 집기 실패 유도: 빈손 감지 → 재시도 → STOP(LED red) |
@@ -84,12 +86,14 @@ robotics_final/
 ├── tools/            run_drive_trial.sh, run_arm_trial.sh, run_mission_trial.sh, start/stop_scene.sh, summarize.py,
 │                     make_demo_video.py · make_clip.py · make_teleop_clip.py · make_submit_cut.py (영상), gui_shots.py (GUI 창 캡처), probe_*.py (진단용),
 │                     omen_r4.sh · leader_direct_udp.py · udp_tap.py · analyze_r4.py · led_relay.py (R4 실물 leader, 6절)
+│                     omen.sh · mission_live.sh (OMEN 노트북 Isaac Sim 5.1 컨테이너에서 전체 실행·라이브 시연, 8.1절)
 ├── real/             실물 R5: record_final_g9.sh (녹화), train_act_colab.ipynb + config/ (학습 설정), eval_act_final_g9.sh (평가), eval_act_final_g9_te.sh (TE 평가),
 │                     make_mat.py (큐브 위치 매트), analyze_chunk_boundary.py (행동 묶음 경계 분석), episode_positions.md, eval_record.md
 ├── calibration_g9/   LeRobot 보정 파일 follower_g9.json, leader_g9.json (실물 팔 g9, 2026-12-04)
 ├── tests/            test_leader_direct.sh, leader_calib_example.json (R4 실물 leader 송신기 시험)
 ├── evidence/         R4_T-05/ 실물 leader 시험 기록 (leader·관절 CSV, 패킷 기록, 분석 결과)
-├── videos/           요구사항별 시연 영상 (맨 위 표)
+├── videos/           제출용 시연 영상과 요구사항별 시연 영상 (맨 위 표)
+├── docs/             발표자료 (pptx, pdf)
 ├── results/          시행별 <id>.json (측정값), <id>_timeline.csv, 노드 로그
 └── captures/         시행별 카메라 캡처 (overview, top, cell, grasp, duckcam, debug)
 ```
@@ -243,6 +247,26 @@ mission_manager 상태 기계: WAIT_READY(카메라·팔 상태·LED 서비스 �
 - R4 원격조작 영상: `tools/run_teleop_test.sh T-04 --capture-dir captures/T-04 --video-fps 10 --video-cam cell` 뒤 `tools/make_teleop_clip.py T-04`. 녹화하면 시뮬이 실시간의 약 0.4배로 느려지므로 화면에 배속을 표시하고, 추종 수치는 녹화 없이 잰 값을 씀
 - 제출용 시뮬 구간 컷 (구간 발췌, 배속 표시): `tools/make_submit_cut.py`
 
+### 8.1 라이브 시연 (OMEN 노트북, Isaac Sim 5.1 컨테이너)
+
+발표장 노트북(OMEN)에서는 `tools/omen.sh`가 컨테이너 `g9-r4`(이미지 `rospider-env:isaac`) 안에서 같은 장면·노드를 실행한다. 화면 앞 터미널에서(SSH 아님) 한 줄씩 실행한다.
+
+```bash
+cd ~/g9_r4 && GUI=1 NOCAP=1 tools/omen.sh scene A --render-hz 30 --viewport 960x540   # ① 장면 (약 15 s, SCENE_READY)
+cd ~/g9_r4 && tools/omen.sh go LIVE-$(date +%H%M)                                       # ② 통합 미션 (실제 약 45 s)
+cd ~/g9_r4 && tools/omen.sh teleop && tools/omen.sh leader /dev/serial/by-id/usb-1a86_USB_Single_Serial_5AAF220055-if00 calibration_g9/leader_g9.json
+                                                                                        # ③ R4 원격조작 (Ctrl+C까지)
+cd ~/g9_r4 && tools/omen.sh stop                                                        # 끝
+```
+
+- `go`는 이미 떠 있는 장면에서 미션만 실행한다(창 유지). 큐브가 이미 적재함 안이면 ①부터 다시 한다.
+- 시연용 옵션은 모두 기본값을 바꾸지 않으며, 시뮬레이션 시간 기준 결과는 같다(12-14 OMEN 시험, 미션 시뮬 31.4~31.5 s, 큐브 적재, 도킹 오차 1.2 mm 이하).
+  - `NOCAP=1`: 프레임 저장을 끄고, 저장용 카메라 4대(overview·top·cell·grasp)를 만들지 않는다. Duckiebot 전방 카메라(ROS 토픽)는 그대로.
+  - `--render-hz 30`: 렌더링 60 → 30 Hz. 전방 카메라는 원래 30 Hz로 발행하므로(`frameSkipCount`) 라인 추종 입력은 같다.
+  - `--viewport 960x540`: GUI 렌더 해상도(기본 1600x900). GUI가 켜져 있으면 메인 스레드가 프레임마다 화면 렌더를 기다리는 것이 병목이었다(GUI 없이 2.08배, GUI 1600x900 0.58배, 960x540 0.85배 실시간).
+  - 미션 실제 시간(OMEN, GUI): 기본 약 118 s(다른 팀 Isaac이 함께 돌던 때) → `NOCAP` 85 s → `--render-hz 30` 55 s → `--viewport 960x540` 43 s.
+- `--no-vsync`, `--hide-ui`도 있으나 속도 차이가 없었다(0.58배 그대로).
+
 ## 9. 시험 방법
 
 측정은 `trial_logger`가 ground truth로 합니다(주행 입력에는 쓰지 않음). 결과는 `results/<ID>.json`.
@@ -269,7 +293,8 @@ mission_manager 상태 기계: WAIT_READY(카메라·팔 상태·LED 서비스 �
 
 | 팀원 | 담당 역할 (산출물) | 기여도 |
 |---|---|---|
-| 김동희 | 두 사람이 모든 작업을 함께 수행: Isaac Sim 장면·Duckiebot 모델(`sim/mission_scene.py`, `assets/`), 라인 추종(`line_follower.py`), 경로점·IK(`so101_waypoints.py`, `so101_kinematics.py`), 원격조작(`so101_teleop.py`, `tools/leader_udp_sender.py`, `tools/leader_direct_udp.py`, 실물 leader 시험 T-05), 통합 미션(`mission_manager.py`, `trial_logger.py`), 실물 시연 20개 녹화, ACT 학습·평가 18회, 보고서·발표자료 | 50 % |
-| 황정원 | 위와 같음 (공동 수행) | 50 % |
+| 김동희 | 경로점·역기구학(`so101_kinematics.py`, `so101_waypoints.py`), 원격조작(`so101_teleop.py`, `tools/leader_udp_sender.py`, `tools/leader_direct_udp.py`, 실물 leader 시험 T-05), 실물 시연 녹화와 ACT 학습(`real/`), 보고서 | 50 % |
+| 황정원 | Duckiebot 모델(`assets/duckiebot/duckiebot.urdf`), 라인 추종(`line_follower.py`), 통합 미션(`mission_manager.py`), 발표자료(`docs/`) | 50 % |
 
+표는 각 팀원이 주로 맡은 작업입니다. 두 사람은 실물 시연 20개를 녹화하고 본평가 18회를 진행했으며, 관절 기록과 영상을 함께 분석하고 보고서와 발표자료를 검토했습니다.
 합계 100 %. 두 팀원은 위 기여도에 동의합니다.

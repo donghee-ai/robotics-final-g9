@@ -23,6 +23,11 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--gui", action="store_true", help="open the Isaac Sim window (DISPLAY=:0)")
 parser.add_argument("--start", default="A", help="Duckiebot start condition A|B|C|D|E|DOCK (see START_POSES)")
 parser.add_argument("--duration", type=float, default=0.0, help="wall-clock seconds, 0 = run until closed")
+parser.add_argument("--render-hz", type=int, default=60, choices=(30, 60),
+                    help="render rate (sim time). The front camera stays at 30 Hz either way; 30 = faster live demo")
+parser.add_argument("--no-vsync", action="store_true", help="GUI: no vsync, no main-loop rate limit (faster live demo)")
+parser.add_argument("--viewport", default="1600x900", help="GUI render resolution WxH; 960x540 = faster live demo")
+parser.add_argument("--hide-ui", action="store_true", help="GUI: hide Kit menus/panels, viewport only (faster live demo)")
 parser.add_argument("--capture-dir", default="", help="save overview PNGs here")
 parser.add_argument("--capture-every", type=float, default=2.0, help="sim seconds between overview PNGs")
 parser.add_argument("--video-fps", type=float, default=0.0, help="also save overview frames at this sim-rate for a video")
@@ -37,7 +42,12 @@ args, _ = parser.parse_known_args()
 
 from isaacsim import SimulationApp
 
-app = SimulationApp({"headless": not args.gui, "width": 1600, "height": 900})
+app = SimulationApp({"headless": not args.gui, "width": int(args.viewport.split("x")[0]), "height": int(args.viewport.split("x")[1]), "hide_ui": bool(args.hide_ui)})
+if args.no_vsync:
+    import carb
+    _st = carb.settings.get_settings()
+    _st.set("/app/vsync", False)
+    _st.set("/app/runLoops/main/rateLimitEnabled", False)
 
 from isaacsim.core.utils.extensions import enable_extension
 
@@ -96,7 +106,8 @@ LAYOUT = dict(stand_h=STAND_H, arm_base=ARM_BASE.tolist(), cube_xy=CUBE_XY.tolis
               wheel_r=WHEEL_R, track=TRACK)
 SO101_HOME = {"shoulder_pan": 0.0, "shoulder_lift": -1.70, "elbow_flex": 1.60, "wrist_flex": 1.0, "wrist_roll": 0.0, "gripper": 0.0}
 
-world = World(stage_units_in_meters=1.0, physics_dt=1.0 / 120.0, rendering_dt=1.0 / 60.0)
+world = World(stage_units_in_meters=1.0, physics_dt=1.0 / 120.0, rendering_dt=1.0 / args.render_hz)
+CAM_SKIP = args.render_hz // 30 - 1   # frames skipped between camera publishes: front camera at 30 Hz sim time
 stage = omni.usd.get_context().get_stage()
 
 # ---------------------------------------------------------------- lights, floor
@@ -250,9 +261,9 @@ if not args.light:
     keys.SET_VALUES: [("rp.inputs:cameraPrim", [Sdf.Path("/World/duckiebot/camera_link/front_cam")]),
                       ("rp.inputs:width", 320), ("rp.inputs:height", 240),
                       ("rgb.inputs:topicName", "/duckie/camera/image_raw"), ("rgb.inputs:type", "rgb"),
-                      ("rgb.inputs:frameId", "duckie_camera"), ("rgb.inputs:frameSkipCount", 1),
+                      ("rgb.inputs:frameId", "duckie_camera"), ("rgb.inputs:frameSkipCount", CAM_SKIP),
                       ("info.inputs:topicName", "/duckie/camera/camera_info"), ("info.inputs:frameId", "duckie_camera"),
-                      ("info.inputs:frameSkipCount", 1)],
+                      ("info.inputs:frameSkipCount", CAM_SKIP)],
     keys.CONNECT: [("tick.outputs:tick", "rp.inputs:execIn"),
                    ("rp.outputs:execOut", "rgb.inputs:execIn"), ("rp.outputs:renderProductPath", "rgb.inputs:renderProductPath"),
                    ("rp.outputs:execOut", "info.inputs:execIn"), ("rp.outputs:renderProductPath", "info.inputs:renderProductPath")],
@@ -287,13 +298,13 @@ arm.initialize()
 home = np.array([SO101_HOME[n] for n in arm.dof_names])
 arm.set_joint_positions(home)
 arm.apply_action(ArticulationAction(joint_positions=home))
-if not args.light:
+if not args.light and args.capture_dir:  # doc cameras only when saving frames (NOCAP: GUI + ROS front camera only)
     duck_cam.initialize()
     over_cam.initialize()
 if args.gui:  # GUI viewport looks through the overview camera instead of the far-away default perspective
     from omni.kit.viewport.utility import get_active_viewport
     get_active_viewport().camera_path = "/World/overview_cam"
-if not args.light:
+if not args.light and args.capture_dir:
     top_cam.initialize()
     cell_cam.initialize()
     grasp_cam.initialize()

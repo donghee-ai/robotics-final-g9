@@ -138,6 +138,10 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        # stop the timers first: spin_once below would otherwise run the 1 s "teleop" re-publish after "waypoint",
+        # and the latched last value leaves the waypoint node stuck in teleop (12-14 OMEN R4-MODE run)
+        for t in node.timers:
+            t.cancel()
         node.mode_pub.publish(String(data="waypoint"))  # hand the arm back to the waypoint node
         t_end = time.time() + 0.5
         while time.time() < t_end:  # let the latched message reach the subscribers before the publisher disappears
