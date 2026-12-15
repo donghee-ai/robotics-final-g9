@@ -1,0 +1,112 @@
+{
+ "led": [
+  {
+   "color": "red",
+   "success": true,
+   "message": "LED -> red"
+  },
+  {
+   "color": "green",
+   "success": true,
+   "message": "LED -> green"
+  },
+  {
+   "color": "blue",
+   "success": true,
+   "message": "LED -> blue"
+  },
+  {
+   "color": "purple",
+   "success": false,
+   "message": "unknown colour 'purple', use red|green|blue|off"
+  },
+  {
+   "color": "off",
+   "success": true,
+   "message": "LED -> off"
+  }
+ ],
+ "motion": [
+  {
+   "step": "low_left_only_+4",
+   "duration_s": 1.5,
+   "wheel_rad_s_measured": [
+    3.99,
+    0.07
+   ],
+   "moved_m": 0.087,
+   "speed_m_s": 0.058,
+   "yaw_change_deg": -84.2,
+   "yaw_rate_rad_s": -0.979
+  },
+  {
+   "step": "low_right_only_+4",
+   "duration_s": 1.5,
+   "wheel_rad_s_measured": [
+    0.06,
+    3.93
+   ],
+   "moved_m": 0.086,
+   "speed_m_s": 0.057,
+   "yaw_change_deg": 84.9,
+   "yaw_rate_rad_s": 0.988
+  },
+  {
+   "step": "high_forward_v0.10",
+   "duration_s": 2.0,
+   "wheel_rad_s_measured": [
+    3.15,
+    3.15
+   ],
+   "moved_m": 0.196,
+   "speed_m_s": 0.098,
+   "yaw_change_deg": -0.0,
+   "yaw_rate_rad_s": -0.0
+  },
+  {
+   "step": "high_rotate_w+1.0",
+   "duration_s": 2.0,
+   "wheel_rad_s_measured": [
+    -1.52,
+    1.68
+   ],
+   "moved_m": 0.001,
+   "speed_m_s": 0.001,
+   "yaw_change_deg": 87.1,
+   "yaw_rate_rad_s": 0.76
+  },
+  {
+   "step": "high_rotate_w-1.0",
+   "duration_s": 2.0,
+   "wheel_rad_s_measured": [
+    1.44,
+    -1.43
+   ],
+   "moved_m": 0.001,
+   "speed_m_s": 0.0,
+   "yaw_change_deg": -87.6,
+   "yaw_rate_rad_s": -0.765
+  },
+  {
+   "step": "high_stop",
+   "duration_s": 1.0,
+   "wheel_rad_s_measured": [
+    0.01,
+    0.01
+   ],
+   "moved_m": 0.0,
+   "speed_m_s": 0.0,
+   "yaw_change_deg": -0.0,
+   "yaw_rate_rad_s": -0.0
+  }
+ ],
+ "camera": {
+  "frames": 630,
+  "shape": [
+   240,
+   320,
+   "rgb8"
+  ],
+  "rate_hz_sim": 27.4
+ }
+}

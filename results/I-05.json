@@ -1,0 +1,95 @@
+{
+ "trial_id": "I-05",
+ "mode": "mission",
+ "start": "A",
+ "start_pose": [
+  -1.0,
+  0.5020614758428183,
+  -90.0
+ ],
+ "timed_out": false,
+ "max_line_deviation_m": 0.0077,
+ "events": [
+  {
+   "t": 0.183,
+   "key": "mission_state",
+   "value": "WAIT_READY"
+  },
+  {
+   "t": 0.183,
+   "key": "mission_state",
+   "value": "DRIVING"
+  },
+  {
+   "t": 0.183,
+   "key": "line_status",
+   "value": "IDLE"
+  },
+  {
+   "t": 0.383,
+   "key": "line_status",
+   "value": "FOLLOW"
+  },
+  {
+   "t": 13.833,
+   "key": "line_status",
+   "value": "SLOW"
+  },
+  {
+   "t": 16.533,
+   "key": "arrived",
+   "value": "True"
+  },
+  {
+   "t": 16.533,
+   "key": "line_status",
+   "value": "ARRIVED"
+  },
+  {
+   "t": 16.533,
+   "key": "mission_state",
+   "value": "LOADING"
+  },
+  {
+   "t": 33.233,
+   "key": "loaded",
+   "value": "False"
+  },
+  {
+   "t": 33.233,
+   "key": "mission_state",
+   "value": "STOP"
+  },
+  {
+   "t": 33.283,
+   "key": "line_status",
+   "value": "IDLE"
+  }
+ ],
+ "stop_pose": {
+  "x": 0.1232,
+  "y": -0.1868,
+  "yaw_deg": -0.2,
+  "err_along_m": -0.0002,
+  "err_lateral_m": 0.0012,
+  "err_yaw_deg": -0.2
+ },
+ "cube_in_bin": false,
+ "cube_detail": {
+  "local_x": -0.0012,
+  "local_y": 0.3752,
+  "z": 0.1129,
+  "half_free": 0.0195
+ },
+ "final_cube_xyz": [
+  0.0684,
+  0.1886,
+  0.1129
+ ],
+ "phase_times_s": {
+  "WAIT_READY": 0.05,
+  "DRIVING": 0.05,
+  "LOADING": 16.4,
+  "STOP": 33.1
+ }
+}

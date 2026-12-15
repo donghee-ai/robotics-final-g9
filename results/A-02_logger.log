@@ -1,0 +1,5 @@
+[INFO] [1796630029.138236606] [trial_logger]: [t=   0.35] line_status = FOLLOW
+[INFO] [1796630070.479424549] [trial_logger]: [t=  13.43] line_status = SLOW
+[INFO] [1796630079.482037784] [trial_logger]: [t=  16.13] arrived = True
+[INFO] [1796630079.482614720] [trial_logger]: [t=  16.13] line_status = ARRIVED
+[INFO] [1796630085.885243272] [trial_logger]: RESULT {"trial_id": "A-02", "mode": "drive", "start": "B", "start_pose": [-1.0, 0.45206147584281836, -78.0], "timed_out": false, "max_line_deviation_m": 0.0098, "stop_pose": {"x": 0.1227, "y": -0.1868, "yaw_deg": -0.18, "err_along_m": -0.0007, "err_lateral_m": 0.0012, "err_yaw_deg": -0.18}, "cube_in_bin": false, "cube_detail": {"local_x": -0.0005, "local_y": 0.3746, "z": 0.1125, "half_free": 0.0195}, "final_cube_xyz": [0.0684, 0.1879, 0.1125], "phase_times_s": {}}

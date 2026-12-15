@@ -1,0 +1,104 @@
+[INFO] [launch]: All log files can be found below /home/fm/.ros/log/2026-12-07-20-57-16-348067-fm-240420
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [line_follower-1]: process started with pid [240433]
+[INFO] [so101_waypoints-2]: process started with pid [240435]
+[INFO] [mission_manager-3]: process started with pid [240437]
+[INFO] [trial_logger-4]: process started with pid [240439]
+[line_follower-1] [INFO] [1796644636.761559333] [line_follower]: line_follower ready (autostart=False)
+[so101_waypoints-2] [WARN] [1796644636.779358360] [so101_waypoints]: IK error 9.7 mm at [ 0.062 -0.169  0.201]
+[so101_waypoints-2] [INFO] [1796644636.782555889] [so101_waypoints]: waypoint table (deg):
+[so101_waypoints-2] name        shoulder_pa shoulder_li  elbow_flex  wrist_flex  wrist_roll     gripper   IK err mm
+[so101_waypoints-2] home                0.0       -97.4        91.7        57.3         0.0         0.0     0.00
+[so101_waypoints-2] pre_grasp         -70.0        -3.3         5.1        87.9         0.0        80.2     0.10
+[so101_waypoints-2] grasp             -70.0         5.1        23.8        61.5         0.0        80.2     0.08
+[so101_waypoints-2] close             -70.0         5.1        23.8        61.5         0.0        -5.7     0.08
+[so101_waypoints-2] lift              -70.0        -2.8        -4.0        95.0         0.0        -5.7     3.44
+[so101_waypoints-2] transit            70.0        -3.0         1.2        91.6         0.0        -5.7     0.07
+[so101_waypoints-2] pre_place          70.0        -0.1        17.0        73.4         0.0        -5.7     0.08
+[so101_waypoints-2] release            70.0        -0.1        17.0        73.4         0.0        80.2     0.08
+[so101_waypoints-2] retreat            70.0        -3.7        -6.6        95.0         0.0        80.2     9.65
+[so101_waypoints-2] home_end            0.0       -97.4        91.7        57.3         0.0         0.0     0.00
+[trial_logger-4] [INFO] [1796644636.880345440] [trial_logger]: [t=   0.13] line_status = IDLE
+[trial_logger-4] [INFO] [1796644636.926072381] [trial_logger]: [t=   0.18] mission_state = WAIT_READY
+[mission_manager-3] [INFO] [1796644636.937465933] [mission_manager]: [t=   0.20] WAIT_READY -> DRIVING (camera, arm and LED service ready)
+[trial_logger-4] [INFO] [1796644636.938237724] [trial_logger]: [t=   0.18] mission_state = DRIVING
+[line_follower-1] [INFO] [1796644637.595359786] [line_follower]: drive enabled
+[line_follower-1] [INFO] [1796644637.654778935] [line_follower]: state SEARCH -> FOLLOW
+[trial_logger-4] [INFO] [1796644637.656438229] [trial_logger]: [t=   0.38] line_status = FOLLOW
+[line_follower-1] [INFO] [1796644680.105828401] [line_follower]: state FOLLOW -> SLOW
+[trial_logger-4] [INFO] [1796644680.107269251] [trial_logger]: [t=  13.83] line_status = SLOW
+[line_follower-1] [INFO] [1796644689.299233577] [line_follower]: state SLOW -> ARRIVED
+[line_follower-1] [INFO] [1796644689.299844942] [line_follower]: stop line at row 0.874 >= 0.87 -> ARRIVED
+[trial_logger-4] [INFO] [1796644689.299889648] [trial_logger]: [t=  16.53] arrived = True
+[trial_logger-4] [INFO] [1796644689.300313834] [trial_logger]: [t=  16.53] line_status = ARRIVED
+[mission_manager-3] [INFO] [1796644689.300348455] [mission_manager]: [t=  16.55] DRIVING -> LOADING (arrived at the stop line)
+[trial_logger-4] [INFO] [1796644689.300792217] [trial_logger]: [t=  16.53] mission_state = LOADING
+[so101_waypoints-2] [INFO] [1796644689.301064731] [so101_waypoints]: pick-and-place started: 10 segments, 15.0 s
+[so101_waypoints-2] [INFO] [1796644689.325926888] [so101_waypoints]: -> home
+[so101_waypoints-2] [INFO] [1796644692.027425515] [so101_waypoints]: -> pre_grasp
+[so101_waypoints-2] [INFO] [1796644698.552245104] [so101_waypoints]: -> grasp
+[so101_waypoints-2] [INFO] [1796644700.815408627] [so101_waypoints]: -> close
+[so101_waypoints-2] [INFO] [1796644709.006787249] [so101_waypoints]: -> lift
+[so101_waypoints-2] [INFO] [1796644712.063916680] [so101_waypoints]: -> transit
+[so101_waypoints-2] [INFO] [1796644712.064150496] [so101_waypoints]: grasp check: gripper 2.6 deg (hold >= -0.6) -> held (attempt 1/2)
+[so101_waypoints-2] [INFO] [1796644721.056420648] [so101_waypoints]: -> pre_place
+[so101_waypoints-2] [INFO] [1796644723.746865294] [so101_waypoints]: -> release
+[so101_waypoints-2] [INFO] [1796644731.147510404] [so101_waypoints]: -> retreat
+[so101_waypoints-2] [INFO] [1796644734.070615132] [so101_waypoints]: -> home_end
+[trial_logger-4] [INFO] [1796644740.196904001] [trial_logger]: [t=  31.48] loaded = True
+[mission_manager-3] [INFO] [1796644740.196924316] [mission_manager]: [t=  31.53] LOADING -> DONE (waypoint loading finished)
+[so101_waypoints-2] [INFO] [1796644740.197104732] [so101_waypoints]: pick-and-place finished -> /mission/loaded True
+[trial_logger-4] [INFO] [1796644740.197331580] [trial_logger]: [t=  31.48] mission_state = DONE
+[trial_logger-4] [INFO] [1796644749.617354131] [trial_logger]: RESULT {"trial_id": "V-04", "mode": "mission", "start": "A", "start_pose": [-1.0, 0.5020614758428183, -90.0], "timed_out": false, "max_line_deviation_m": 0.0077, "stop_pose": {"x": 0.1235, "y": -0.1868, "yaw_deg": -0.18, "err_along_m": 0.0001, "err_lateral_m": 0.0012, "err_yaw_deg": -0.18}, "cube_in_bin": true, "cube_detail": {"local_x": -0.0066, "local_y": 0.0084, "z": 0.0783, "half_free": 0.0195}, "final_cube_xyz": [0.0619, -0.1781, 0.0783], "phase_times_s": {"WAIT_READY": 0.1, "DRIVING": 0.1, "LOADING": 16.45, "DONE": 31.4}}
+[INFO] [trial_logger-4]: process has finished cleanly [pid 240439]
+[mission_manager-3] Traceback (most recent call last):
+[mission_manager-3]   File "/home/fm/robotics_final/ros2_ws/install/final_mission/lib/final_mission/mission_manager", line 33, in <module>
+[mission_manager-3]     sys.exit(load_entry_point('final-mission', 'console_scripts', 'mission_manager')())
+[mission_manager-3]   File "/home/fm/robotics_final/ros2_ws/build/final_mission/final_mission/mission_manager.py", line 107, in main
+[mission_manager-3]     rclpy.spin(node)
+[mission_manager-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[mission_manager-3]     executor.spin_once()
+[mission_manager-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[mission_manager-3]     self._spin_once_impl(timeout_sec)
+[mission_manager-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[mission_manager-3]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[mission_manager-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[mission_manager-3]     return next(self._cb_iter)
+[mission_manager-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[mission_manager-3]     raise ExternalShutdownException()
+[mission_manager-3] rclpy.executors.ExternalShutdownException
+[so101_waypoints-2] Traceback (most recent call last):
+[so101_waypoints-2]   File "/home/fm/robotics_final/ros2_ws/install/final_mission/lib/final_mission/so101_waypoints", line 33, in <module>
+[so101_waypoints-2]     sys.exit(load_entry_point('final-mission', 'console_scripts', 'so101_waypoints')())
+[so101_waypoints-2]   File "/home/fm/robotics_final/ros2_ws/build/final_mission/final_mission/so101_waypoints.py", line 207, in main
+[so101_waypoints-2]     rclpy.spin(node)
+[so101_waypoints-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[so101_waypoints-2]     executor.spin_once()
+[so101_waypoints-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[so101_waypoints-2]     self._spin_once_impl(timeout_sec)
+[so101_waypoints-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[so101_waypoints-2]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[so101_waypoints-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[so101_waypoints-2]     return next(self._cb_iter)
+[so101_waypoints-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[so101_waypoints-2]     raise ExternalShutdownException()
+[so101_waypoints-2] rclpy.executors.ExternalShutdownException
+[line_follower-1] Traceback (most recent call last):
+[line_follower-1]   File "/home/fm/robotics_final/ros2_ws/install/final_mission/lib/final_mission/line_follower", line 33, in <module>
+[line_follower-1]     sys.exit(load_entry_point('final-mission', 'console_scripts', 'line_follower')())
+[line_follower-1]   File "/home/fm/robotics_final/ros2_ws/build/final_mission/final_mission/line_follower.py", line 190, in main
+[line_follower-1]     rclpy.spin(node)
+[line_follower-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[line_follower-1]     executor.spin_once()
+[line_follower-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[line_follower-1]     self._spin_once_impl(timeout_sec)
+[line_follower-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[line_follower-1]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[line_follower-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[line_follower-1]     return next(self._cb_iter)
+[line_follower-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[line_follower-1]     raise ExternalShutdownException()
+[line_follower-1] rclpy.executors.ExternalShutdownException
+[ERROR] [mission_manager-3]: process has died [pid 240437, exit code 1, cmd '/home/fm/robotics_final/ros2_ws/install/final_mission/lib/final_mission/mission_manager --ros-args --params-file /tmp/launch_params__qrl05cx'].
+[ERROR] [so101_waypoints-2]: process has died [pid 240435, exit code 1, cmd '/home/fm/robotics_final/ros2_ws/install/final_mission/lib/final_mission/so101_waypoints --ros-args --params-file /tmp/launch_params_ch51391k --params-file /tmp/launch_params_ihmi_lfi'].
+[ERROR] [line_follower-1]: process has died [pid 240433, exit code 1, cmd '/home/fm/robotics_final/ros2_ws/install/final_mission/lib/final_mission/line_follower --ros-args --params-file /tmp/launch_params_7hypsaj0'].

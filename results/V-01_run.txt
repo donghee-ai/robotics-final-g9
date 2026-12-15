@@ -1,0 +1,6 @@
+SCENE_READY start=A pose=(-1.000, 0.502, -90.0) dock_x=0.123 stop_x=0.258 line_y=-0.188
+[trial_logger-4] [INFO] [1796644360.930357170] [trial_logger]: RESULT {"trial_id": "V-01", "mode": "mission", "start": "A", "start_pose": [-1.0, 0.5020614758428183, -90.0], "timed_out": false, "max_line_deviation_m": 0.0074, "stop_pose": {"x": 0.1231, "y": -0.1868, "yaw_deg": -0.21, "err_along_m": -0.0003, "err_lateral_m": 0.0012, "err_yaw_deg": -0.21}, "cube_in_bin": true, "cube_detail": {"local_x": 0.0009, "local_y": -0.0017, "z": 0.0783, "half_free": 0.0195}, "final_cube_xyz": [0.069, -0.1883, 0.0783], "phase_times_s": {"WAIT_READY": 0.05, "DRIVING": 0.05, "LOADING": 16.4, "DONE": 31.35}}
+[mission_manager-3] [INFO] [1796644247.891935660] [mission_manager]: [t=   0.20] WAIT_READY -> DRIVING (camera, arm and LED service ready)
+[mission_manager-3] [INFO] [1796644300.353307644] [mission_manager]: [t=  16.53] DRIVING -> LOADING (arrived at the stop line)
+[mission_manager-3] [INFO] [1796644350.491472833] [mission_manager]: [t=  31.53] LOADING -> DONE (waypoint loading finished)
+stopped 237368

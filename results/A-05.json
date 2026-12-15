@@ -1,0 +1,45 @@
+{
+ "trial_id": "A-05",
+ "mode": "drive",
+ "start": "E",
+ "start_pose": [
+  -1.45,
+  0.8020614758428184,
+  90.0
+ ],
+ "timed_out": false,
+ "max_line_deviation_m": 0.5425,
+ "events": [
+  {
+   "t": 0.217,
+   "key": "line_status",
+   "value": "SEARCH"
+  },
+  {
+   "t": 10.217,
+   "key": "line_status",
+   "value": "FAILED"
+  }
+ ],
+ "stop_pose": {
+  "x": -1.449,
+  "y": 0.8046,
+  "yaw_deg": 123.74,
+  "err_along_m": -1.5724,
+  "err_lateral_m": 0.9925,
+  "err_yaw_deg": 123.74
+ },
+ "cube_in_bin": false,
+ "cube_detail": {
+  "local_x": -1.3006,
+  "local_y": -0.9194,
+  "z": 0.1125,
+  "half_free": 0.0195
+ },
+ "final_cube_xyz": [
+  0.0684,
+  0.1879,
+  0.1125
+ ],
+ "phase_times_s": {}
+}

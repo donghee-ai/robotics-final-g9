@@ -1,0 +1,5 @@
+SCENE_READY start=E pose=(-1.450, 0.802, 90.0) dock_x=0.123 stop_x=0.258 line_y=-0.188
+[trial_logger-4] [INFO] [1796639229.595996800] [trial_logger]: RESULT {"trial_id": "I-04", "mode": "mission", "start": "E", "start_pose": [-1.45, 0.8020614758428184, 90.0], "timed_out": false, "max_line_deviation_m": 0.5424, "stop_pose": {"x": -1.4492, "y": 0.8043, "yaw_deg": 122.29, "err_along_m": -1.5726, "err_lateral_m": 0.9923, "err_yaw_deg": 122.29}, "cube_in_bin": false, "cube_detail": {"local_x": -1.2767, "local_y": -0.9537, "z": 0.1125, "half_free": 0.0195}, "final_cube_xyz": [0.0684, 0.1879, 0.1125], "phase_times_s": {"WAIT_READY": -0.0, "DRIVING": 0.22, "STOP": 10.45}}
+[mission_manager-3] [INFO] [1796639186.552883124] [mission_manager]: [t=   0.60] WAIT_READY -> DRIVING (camera, arm and LED service ready)
+[mission_manager-3] [INFO] [1796639219.678747066] [mission_manager]: [t=  10.82] DRIVING -> STOP (line lost: search timed out)
+stopped 219025

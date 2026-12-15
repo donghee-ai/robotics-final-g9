@@ -1,0 +1,90 @@
+{
+ "trial_id": "A-04",
+ "mode": "drive",
+ "start": "D",
+ "start_pose": [
+  -0.88,
+  0.45206147584281836,
+  0.0
+ ],
+ "timed_out": false,
+ "max_line_deviation_m": 0.1209,
+ "events": [
+  {
+   "t": 0.283,
+   "key": "line_status",
+   "value": "SEARCH"
+  },
+  {
+   "t": 3.483,
+   "key": "line_status",
+   "value": "FOLLOW"
+  },
+  {
+   "t": 4.083,
+   "key": "line_status",
+   "value": "SEARCH"
+  },
+  {
+   "t": 4.383,
+   "key": "line_status",
+   "value": "FOLLOW"
+  },
+  {
+   "t": 4.783,
+   "key": "line_status",
+   "value": "SEARCH"
+  },
+  {
+   "t": 5.633,
+   "key": "line_status",
+   "value": "FOLLOW"
+  },
+  {
+   "t": 6.283,
+   "key": "line_status",
+   "value": "SEARCH"
+  },
+  {
+   "t": 6.383,
+   "key": "line_status",
+   "value": "FOLLOW"
+  },
+  {
+   "t": 19.983,
+   "key": "line_status",
+   "value": "SLOW"
+  },
+  {
+   "t": 22.583,
+   "key": "arrived",
+   "value": "True"
+  },
+  {
+   "t": 22.583,
+   "key": "line_status",
+   "value": "ARRIVED"
+  }
+ ],
+ "stop_pose": {
+  "x": 0.1237,
+  "y": -0.1869,
+  "yaw_deg": -0.21,
+  "err_along_m": 0.0003,
+  "err_lateral_m": 0.0011,
+  "err_yaw_deg": -0.21
+ },
+ "cube_in_bin": false,
+ "cube_detail": {
+  "local_x": -0.0016,
+  "local_y": 0.3746,
+  "z": 0.1125,
+  "half_free": 0.0195
+ },
+ "final_cube_xyz": [
+  0.0684,
+  0.1879,
+  0.1125
+ ],
+ "phase_times_s": {}
+}

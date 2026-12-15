@@ -94,7 +94,7 @@ robotics_final/
 ├── evidence/         R4_T-05/ 실물 leader 시험 기록 (leader·관절 CSV, 패킷 기록, 분석 결과)
 ├── videos/           제출용 시연 영상과 요구사항별 시연 영상 (맨 위 표)
 ├── docs/             발표자료 (pptx, pdf)
-├── results/          시행별 <id>.json (측정값), <id>_timeline.csv, 노드 로그
+├── results/          시행별 <id>.json (측정값), <id>_timeline.csv, 노드 로그. 보고서 공식 시험(R1·A·B·I·V·T, 1차 시행은 round1/)만 포함, 발췌는 보고서 부록 A
 └── captures/         시행별 카메라 캡처 (overview, top, cell, grasp, duckcam, debug)
 ```
 

@@ -3,7 +3,16 @@ __pycache__/
 ros2_ws/build/
 ros2_ws/install/
 ros2_ws/log/
-results/
+# 시험 결과: 보고서의 공식 시험 기록만 저장소에 포함 (조정용 tune-* 등은 제외)
+results/*
+!results/round1/
+!results/R1_check*
+!results/A-0*
+!results/B-0*
+!results/I-0*
+!results/I-demo*
+!results/V-0*
+!results/T-0*
 captures/
 third_party/
 real/backup/

@@ -1,0 +1,32 @@
+{
+ "trial_id": "B-02",
+ "mode": "arm",
+ "start": "DOCK",
+ "start_pose": [
+  0.12340402866513378,
+  -0.18793852415718168,
+  0.0
+ ],
+ "timed_out": false,
+ "max_line_deviation_m": 0.0,
+ "events": [
+  {
+   "t": 15.3,
+   "key": "loaded",
+   "value": "True"
+  }
+ ],
+ "cube_in_bin": true,
+ "cube_detail": {
+  "local_x": 0.0121,
+  "local_y": 0.0125,
+  "z": 0.0833,
+  "half_free": 0.0195
+ },
+ "final_cube_xyz": [
+  0.0807,
+  -0.1754,
+  0.0833
+ ],
+ "phase_times_s": {}
+}

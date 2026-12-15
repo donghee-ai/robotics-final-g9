@@ -1,0 +1,12 @@
+[INFO] [1796646147.309578641] [trial_logger]: [t=   0.28] line_status = SEARCH
+[INFO] [1796646157.017913921] [trial_logger]: [t=   3.48] line_status = FOLLOW
+[INFO] [1796646159.086530047] [trial_logger]: [t=   4.08] line_status = SEARCH
+[INFO] [1796646159.871214807] [trial_logger]: [t=   4.38] line_status = FOLLOW
+[INFO] [1796646160.899043281] [trial_logger]: [t=   4.78] line_status = SEARCH
+[INFO] [1796646163.728760131] [trial_logger]: [t=   5.63] line_status = FOLLOW
+[INFO] [1796646165.938944374] [trial_logger]: [t=   6.28] line_status = SEARCH
+[INFO] [1796646166.181983188] [trial_logger]: [t=   6.38] line_status = FOLLOW
+[INFO] [1796646209.607767925] [trial_logger]: [t=  19.98] line_status = SLOW
+[INFO] [1796646218.039634275] [trial_logger]: [t=  22.58] arrived = True
+[INFO] [1796646218.040059238] [trial_logger]: [t=  22.58] line_status = ARRIVED
+[INFO] [1796646224.584067722] [trial_logger]: RESULT {"trial_id": "A-04", "mode": "drive", "start": "D", "start_pose": [-0.88, 0.45206147584281836, 0.0], "timed_out": false, "max_line_deviation_m": 0.1209, "stop_pose": {"x": 0.1237, "y": -0.1869, "yaw_deg": -0.21, "err_along_m": 0.0003, "err_lateral_m": 0.0011, "err_yaw_deg": -0.21}, "cube_in_bin": false, "cube_detail": {"local_x": -0.0016, "local_y": 0.3746, "z": 0.1125, "half_free": 0.0195}, "final_cube_xyz": [0.0684, 0.1879, 0.1125], "phase_times_s": {}}

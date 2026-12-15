@@ -1,0 +1,5 @@
+[INFO] [1796645334.526445414] [so101_teleop]: teleop: waiting for leader packets on UDP 9870
+[WARN] [1796645344.175819801] [so101_teleop]: no leader packet for 0.3 s: holding the last target
+[INFO] [1796645346.875911131] [so101_teleop]: leader stream back
+[WARN] [1796645356.175864096] [so101_teleop]: no leader packet for 0.3 s: holding the last target
+[INFO] [1796645359.394180627] [so101_teleop]: teleop stopped -> mode waypoint

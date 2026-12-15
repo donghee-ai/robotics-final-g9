@@ -1,0 +1,2 @@
+[INFO] [1796639757.683609725] [trial_logger]: [t=  15.30] loaded = True
+[INFO] [1796639768.977541872] [trial_logger]: RESULT {"trial_id": "B-03", "mode": "arm", "start": "DOCK", "start_pose": [0.12340402866513378, -0.18793852415718168, 0.0], "timed_out": false, "max_line_deviation_m": 0.0, "cube_in_bin": true, "cube_detail": {"local_x": 0.0008, "local_y": 0.0032, "z": 0.0783, "half_free": 0.0195}, "final_cube_xyz": [0.0693, -0.1848, 0.0783], "phase_times_s": {}}

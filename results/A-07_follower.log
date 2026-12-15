@@ -1,0 +1,22 @@
+[INFO] [1796646092.036734806] [line_follower]: line_follower ready (autostart=True)
+[INFO] [1796646092.119380556] [line_follower]: state SEARCH -> FOLLOW
+[INFO] [1796646120.668682730] [line_follower]: state FOLLOW -> SEARCH
+[INFO] [1796646126.780645104] [line_follower]: state SEARCH -> FAILED
+[ERROR] [1796646126.781425515] [line_follower]: line lost while following: not found within 2.0 s of search -> FAILED
+Traceback (most recent call last):
+  File "/home/fm/robotics_final/ros2_ws/install/final_mission/lib/final_mission/line_follower", line 33, in <module>
+    sys.exit(load_entry_point('final-mission', 'console_scripts', 'line_follower')())
+  File "/home/fm/robotics_final/ros2_ws/build/final_mission/final_mission/line_follower.py", line 203, in main
+    rclpy.spin(node)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException
+[ros2run]: Process exited with failure 1
